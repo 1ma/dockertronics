@@ -38,7 +38,7 @@ RUN rm -rf \
     resources/screenshots
 
 
-FROM caddy:alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5
+FROM caddy:alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
 ENV BACKEND_HTTP_HOST=localhost
 ENV BACKEND_HTTP_PORT=8999
