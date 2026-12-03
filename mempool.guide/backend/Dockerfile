@@ -19,6 +19,8 @@ RUN git clone --branch ${MEMPOOL_BRANCH} --depth 1 https://github.com/Horizon-bt
 
 WORKDIR /tmp/mempool/backend
 
+ENV CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=gcc
+ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=gcc
 RUN . "$HOME/.cargo/env" && npm install --omit=dev --omit=optional
 RUN npm run build
 
