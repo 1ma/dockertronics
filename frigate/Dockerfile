@@ -1,6 +1,6 @@
 FROM eclipse-temurin:25-trixie@sha256:83f4a7fc27df94dcc7b8de04d14cbbba8da14406f921e966969c3b09000aa507 AS builder
 
-ARG FRIGATE_VERSION=1.6.1
+ARG FRIGATE_VERSION=1.6.2
 
 WORKDIR /tmp
 

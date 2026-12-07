@@ -4,7 +4,7 @@ FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5
 #   https://www.sqlite.org/howtocompile.html
 #   https://www.sqlite.org/compile.html
 
-ARG SQLITE_VERSION=3540100
+ARG SQLITE_VERSION=3550000
 
 WORKDIR /tmp
 

@@ -17,16 +17,16 @@ startHeight = ${INDEX_START_HEIGHT}   # default: 709632 on mainnet (Taproot acti
 
 [scan]
 # batchSize = 300000             # rows per GPU dispatch (reduce if scanning hangs on older GPUs)
-# computeBackend = "AUTO"        # AUTO, GPU, or CPU (AUTO prefers GPU over CPU)
+# computeBackend = "AUTO"        # AUTO, GPU, or CPU
 # dbThreads = 4                  # limit DuckDB threads (reduces CPU load when computeBackend = "CPU")
 # memoryLimit = "8GB"            # cap DuckDB memory usage (default: 80% of system RAM)
-# maxLabels = 10                 # maximum number of labels accepted per silent payments subscription
+# maxLabels = 10                 # maximum number of labels accepted per silent payments subscription (at most 15 unless computeBackend = "CPU")
 # maxSubscriptions = 100         # maximum number of silent payments subscriptions per connection
-metricsEnabled = ${SCAN_METRICS_ENABLED}          # hourly aggregate scan stats log line (default: true)
+metricsEnabled = ${SCAN_METRICS_ENABLED}          # hourly privacy-preserving aggregate log lines of scan stats and server usage (default: true)
 
 [server]
-# host = "localhost"             # advertised in server.features (set to public hostname for public-facing deployments)
-tcp = "${SERVER_TCP}"                  # plaintext listener bind URL; omit (or set to "") to disable. Default if neither tcp nor ssl is set.
+# host = "localhost"             # advertised in server.features; use array for multiple. Omit to advertise nothing.
+tcp = "${SERVER_TCP}"                  # plaintext listener bind URL; omit (or "") to disable. Default if neither tcp nor ssl is set.
 # ssl = "ssl://0.0.0.0:50002"    # SSL listener bind URL; omit to disable
 # sslCert = "cert.pem"           # PEM certificate (chain allowed); bare filename resolves under Frigate's home dir, or use an absolute path
 # sslKey  = "key.pem"            # PEM-encoded PKCS#8 private key; bare filename resolves under Frigate's home dir, or use an absolute path
@@ -49,11 +49,13 @@ backendElectrumServer = "${SERVER_BACKEND_ELECTRUM_SERVER}" # backend must liste
 # maxConnectionsPerIp = 12             # per client IP (IPv6: per /64)
 # maxRequestBytes = 1000000            # max JSON-RPC line length; oversized requests disconnect
 # maxBatchSize = 345                   # max requests per JSON-RPC batch array
+# maxResponseBytes = 8000000           # batch requests past this much response are answered with an error, to be retried singly
 # sessionTimeoutSeconds = 600          # idle disconnect; Electrum clients ping every ~60s
 # maxSubscriptionsPerIp = 75000        # scripthash subscriptions per client IP
 # maxSubscriptions = 10000000          # global scripthash subscription cap
 # notificationQueueSize = 1000         # notifications (headers, silent payments) a client may fall behind before it is disconnected;
 #                                      # raise for clients on slow links receiving very large silent payments scans
+# maxScansPerIp = 2                    # historical silent payments scans a client IP may run at once (of 10 in total); others wait their turn
 # silentPaymentsSubscribeBurst = 10              # silent payments subscribes a session may make at once
 # silentPaymentsSubscribeIntervalSeconds = 10    # then one per interval; subscribes beyond the burst are delayed, never rejected
-# excludedSubnets = ["127.0.0.1/32", "::1/128"]   # clients exempt from per-IP limits, the batch cap and pacing; add your LAN for a home server
+# excludedSubnets = ["127.0.0.1/32", "::1/128"]   # clients exempt from per-IP limits, the batch size cap and pacing; add your LAN for a home server
