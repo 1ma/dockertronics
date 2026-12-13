@@ -161,7 +161,6 @@ ADD https://repo.packagist.org/p2/iliaal/mdparser.json .
 ADD https://repo.packagist.org/p2/iliaal/phpser.json .
 ADD https://repo.packagist.org/p2/iliaal/statgrab.json .
 ADD https://repo.packagist.org/p2/laruence/yac.json .
-ADD https://repo.packagist.org/p2/mongodb/mongodb-extension.json .
 ADD https://repo.packagist.org/p2/msgpack/msgpack-php.json .
 ADD https://repo.packagist.org/p2/noisebynorthwest/php-spx.json .
 ADD https://repo.packagist.org/p2/pecl/pcov.json .
@@ -189,7 +188,6 @@ RUN php pie.phar install --skip-enable-extension \
     iliaal/phpser \
     iliaal/statgrab \
     laruence/yac \
-    mongodb/mongodb-extension \
     msgpack/msgpack-php \
     pecl/pcov \
     pecl/ssh2 \
