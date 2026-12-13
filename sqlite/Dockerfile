@@ -14,28 +14,41 @@ RUN apk add --no-cache \
     build-base \
     file \
     ncurses-static \
-    readline-dev \
-    readline-static \
+    libedit-dev \
+    libedit-static \
     unzip \
     upx \
  && unzip sqlite-amalgamation-${SQLITE_VERSION}.zip \
  && cd sqlite-amalgamation-${SQLITE_VERSION} \
  && gcc \
-    -DHAVE_READLINE \
+    -DHAVE_EDITLINE \
     -DSQLITE_DEFAULT_MEMSTATUS=0 \
+    -DSQLITE_DEFAULT_WAL_SYNCHRONOUS=1 \
     -DSQLITE_DQS=0 \
+    -DSQLITE_ENABLE_DBSTAT_VTAB \
+    -DSQLITE_ENABLE_EXPLAIN_COMMENTS \
+    -DSQLITE_ENABLE_FTS5 \
+    -DSQLITE_ENABLE_MATH_FUNCTIONS \
+    -DSQLITE_ENABLE_STMTVTAB \
+    -DSQLITE_LIKE_DOESNT_MATCH_BLOBS \
+    -DSQLITE_MAX_EXPR_DEPTH=0 \
+    -DSQLITE_OMIT_DECLTYPE \
     -DSQLITE_OMIT_DEPRECATED \
     -DSQLITE_OMIT_LOAD_EXTENSION \
+    -DSQLITE_OMIT_PROGRESS_CALLBACK \
+    -DSQLITE_OMIT_SHARED_CACHE \
+    -DSQLITE_STRICT_SUBTYPE=1 \
     -DSQLITE_THREADSAFE=0 \
-    -DSQLITE_USE_ALLOCA \
     shell.c \
     sqlite3.c \
+    -g0 \
     -Os \
     -s \
     -static \
     -v \
-    -lreadline \
+    -ledit \
     -lncursesw \
+    -lm \
     -o /tmp/sqlite3 \
   && file /tmp/sqlite3 \
   && upx --lzma /tmp/sqlite3 \
