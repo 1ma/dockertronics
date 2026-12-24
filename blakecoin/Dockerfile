@@ -1,4 +1,4 @@
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS verifier
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS verifier
 
 ARG KNOTS_VERSION
 
@@ -21,7 +21,7 @@ RUN apk add --no-cache \
  && mv bitcoin-${KNOTS_VERSION} bitcoin
 
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS signet-miner
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS signet-miner
 
 ENV CLI_CMD_ARGS=
 ENV MAX_INTERVAL=1800
@@ -53,7 +53,7 @@ STOPSIGNAL SIGINT
 ENTRYPOINT ["/opt/entrypoint.sh"]
 
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS builder
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS builder
 
 WORKDIR /tmp
 
@@ -94,7 +94,7 @@ RUN cmake --install build
 RUN upx --lzma /usr/local/bin/*
 
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS final
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS final
 
 COPY --from=builder /usr/local/bin/* /usr/local/bin/
 

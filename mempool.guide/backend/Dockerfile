@@ -1,4 +1,4 @@
-FROM node:26-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS builder
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 
 ARG MEMPOOL_BRANCH
 
@@ -25,7 +25,7 @@ RUN . "$HOME/.cargo/env" && npm install --omit=dev --omit=optional
 RUN npm run build
 
 
-FROM node:26-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS final
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS final
 
 ENV MEMPOOL_NETWORK=mainnet
 ENV MEMPOOL_HTTP_PORT=8999
