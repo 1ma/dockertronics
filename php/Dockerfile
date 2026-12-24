@@ -1,4 +1,4 @@
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 
 ARG PHP_VERSION
 
@@ -224,7 +224,7 @@ RUN php pie.phar install --skip-enable-extension \
 RUN chmod 644 $(php-config --extension-dir)/*.so
 
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS prepare
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS prepare
 
 WORKDIR /tmp
 
@@ -241,7 +241,7 @@ COPY --from=build /usr/local/php/php/fpm/status.html          /tmp/php/php/fpm/s
 COPY --from=build /usr/local/sbin/php-fpm                     /tmp/sbin/php-fpm
 COPY --from=build /usr/local/share/misc/php-spx               /tmp/share/misc/php-spx
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS final
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS final
 
 COPY --from=prepare /tmp/ /usr/local/
 
