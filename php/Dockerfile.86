@@ -177,7 +177,7 @@ ADD https://repo.packagist.org/p2/uma/secp256k1-php.json .
 ADD https://repo.packagist.org/p2/xdebug/xdebug.json .
 
 RUN php pie.phar install --skip-enable-extension \
-    apcu/apcu:dev-master \
+    apcu/apcu \
       --enable-apcu-clear-signal \
     arnaud-lb/inotify \
     girgias/csv:dev-master \
@@ -201,7 +201,7 @@ RUN php pie.phar install --skip-enable-extension \
       --enable-memcached-msgpack \
       --enable-memcached-session \
       --with-zstd \
-    phpredis/phpredis:^6.4@rc \
+    phpredis/phpredis \
 #      --enable-redis-igbinary \
       --enable-redis-lz4 \
       --enable-redis-lzf \
